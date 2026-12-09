@@ -28,15 +28,23 @@ describe("getProduct", () => {
   });
 
   test("resolves with the product from the response", async () => {
-    // TODO: mock fetch with a successful response and check the result with `resolves`
+  
+      vi.spyOn(globalThis, "fetch")
+      .mockResolvedValue(new Response(JSON.stringify(mascara)));
+      await expect(getProduct(1)).resolves.toEqual(mascara);
   });
 
   test("rejects with 'Product 999 not found' for a 404 response", async () => {
     // TODO: a Response with { status: 404 } is enough
+    vi.spyOn(globalThis, "fetch")
+      .mockResolvedValue(new Response(null, { status: 404 }));
+      await expect(getProduct(999)).rejects.toThrow("Product 999 not found");
   });
 
   test("rejects with a friendly message if the network is down", async () => {
-    // TODO: use `mockRejectedValue` with a TypeError("Failed to fetch")
+    vi.spyOn(globalThis, "fetch")
+  .mockRejectedValue(new TypeError("Failed to fetch"));
+  await expect(getProduct(1)).rejects.toThrow("Could not reach the product service");
   });
 });
 
@@ -46,18 +54,32 @@ describe("getProductTitles", () => {
   });
 
   test("returns the titles in the order of the given ids", async () => {
+
+    vi.spyOn(globalThis, "fetch")
+    .mockResolvedValueOnce(new Response(JSON.stringify(mascara)))
+    .mockResolvedValueOnce(new Response(JSON.stringify(eyeshadow)));
+    await expect(getProductTitles([0, 1])).resolves.toEqual([mascara.title, eyeshadow.title]);
     // TODO: answer the two requests with `mockResolvedValueOnce`, one per product
   });
 
   test("sends one request per id", async () => {
-    // TODO
+const fetchSpy = vi.spyOn(globalThis, "fetch")
+    .mockResolvedValueOnce(new Response(JSON.stringify(mascara)))
+    .mockResolvedValueOnce(new Response(JSON.stringify(eyeshadow)));
+    await getProductTitles([1, 2]);
+    expect(fetchSpy).toHaveBeenCalledTimes(2);
+
   });
 
   test("returns an empty array without any request for an empty list", async () => {
-    // TODO
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    await expect(getProductTitles([])).resolves.toEqual([]);
+    expect(fetchSpy).toHaveBeenCalledTimes(0);
   });
 
   test("rejects if one of the products does not exist", async () => {
-    // TODO
+    vi.spyOn(globalThis, "fetch")
+    .mockResolvedValueOnce(new Response(JSON.stringify(mascara))).mockResolvedValueOnce(new Response(null, { status: 404 }));
+    await expect(getProductTitles([1, 999])).rejects.toThrow("Product 999 not found");
   });
 });
