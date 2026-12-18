@@ -45,7 +45,7 @@ export default function Dialog({
         // Browsers can close a dialog without a cancelable `cancel` event.
         if (!ref.current?.open) onClose();
       }}
-      className="m-auto w-full max-w-md rounded-xl bg-white p-6 text-slate-900 shadow-xl backdrop:bg-slate-950/60 dark:bg-slate-900 dark:text-slate-100"
+      className="m-auto w-full max-w-md rounded-xl bg-card p-6 text-fg shadow-xl backdrop:bg-overlay"
     >
       <h2 id={titleId} className="mb-4 text-xl font-semibold wrap-anywhere">
         {title}

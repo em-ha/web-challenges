@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 export const CONTROL_CLASSES =
-  "w-full rounded-lg border border-slate-500 bg-white px-3 py-2 text-base text-slate-900 dark:border-slate-400 dark:bg-slate-800 dark:text-slate-100";
+  "w-full rounded-lg border border-line-control bg-control px-3 py-2 text-base text-fg";
 
 type FieldProps = {
   label: string;

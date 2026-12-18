@@ -2,9 +2,9 @@ import { STATUS_LABELS } from "@/books";
 import type { Status } from "@/types";
 
 const COLORS: Record<Status, string> = {
-  "want-to-read": "bg-blue-100 text-blue-900 dark:bg-blue-900 dark:text-blue-100",
-  reading: "bg-amber-100 text-amber-900 dark:bg-amber-900 dark:text-amber-100",
-  done: "bg-green-100 text-green-900 dark:bg-green-900 dark:text-green-100",
+  "want-to-read": "bg-status-want-to-read text-on-status-want-to-read",
+  reading: "bg-status-reading text-on-status-reading",
+  done: "bg-status-done text-on-status-done",
 };
 
 type StatusBadgeProps = { status: Status };

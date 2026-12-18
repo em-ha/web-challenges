@@ -11,10 +11,10 @@ type BookCardProps = {
 
 export default function BookCard({ book, onEdit, onDelete }: BookCardProps) {
   return (
-    <li className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 wrap-anywhere shadow-sm dark:border-slate-700 dark:bg-slate-900">
+    <li className="flex flex-col gap-3 rounded-xl border border-line-card bg-card p-4 wrap-anywhere shadow-sm">
       <div>
         <h2 className="text-lg font-semibold">{book.title}</h2>
-        <p className="text-slate-600 dark:text-slate-400">{book.author}</p>
+        <p className="text-fg-muted">{book.author}</p>
       </div>
       <div className="flex flex-wrap items-center gap-3">
         <StatusBadge status={book.status} />

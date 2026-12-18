@@ -20,7 +20,7 @@ export default function StatusFilter({ value, onChange }: StatusFilterProps) {
       {OPTIONS.map((option) => (
         <label
           key={option.value}
-          className="cursor-pointer rounded-full border border-slate-300 px-3 py-1 text-sm has-checked:border-action has-checked:bg-action has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-action dark:border-slate-600 dark:has-checked:text-slate-950"
+          className="cursor-pointer rounded-full border border-line px-3 py-1 text-sm has-checked:border-action has-checked:bg-action has-checked:text-on-solid has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-action"
         >
           <input
             type="radio"

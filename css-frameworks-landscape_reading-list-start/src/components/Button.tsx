@@ -2,11 +2,11 @@ import type { ComponentProps } from "react";
 
 const VARIANTS = {
   primary:
-    "bg-action text-white hover:bg-action-hover dark:text-slate-950",
+    "bg-action text-on-solid hover:bg-action-hover",
   secondary:
-    "border border-slate-300 bg-white text-slate-800 hover:bg-slate-100 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700",
+    "border border-line bg-control text-fg-control hover:bg-control-hover",
   danger:
-    "bg-red-700 text-white hover:bg-red-800 dark:bg-red-400 dark:text-slate-950 dark:hover:bg-red-300",
+    "bg-danger text-on-solid hover:bg-danger-hover",
 };
 
 type ButtonProps = ComponentProps<"button"> & {

@@ -5,33 +5,41 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const COLORS = {
   Action: [
-    ["Primary button, filter and focus", "bg-action"],
-    ["Primary button hover", "bg-action-hover"],
+    ["action", "bg-action"],
+    ["action-hover", "bg-action-hover"],
   ],
   Danger: [
-    ["Delete button", "bg-red-700 dark:bg-red-400"],
-    ["Error text", "bg-red-700 dark:bg-red-400"],
+    ["danger", "bg-danger"],
+    ["danger-hover", "bg-danger-hover"],
   ],
   Surfaces: [
-    ["Page", "bg-slate-50 dark:bg-slate-950"],
-    ["Card and dialog", "bg-white dark:bg-slate-900"],
-    ["Input and secondary button", "bg-white dark:bg-slate-800"],
-    ["Toast", "bg-slate-900 dark:bg-slate-100"],
+    ["page", "bg-page"],
+    ["card", "bg-card"],
+    ["control", "bg-control"],
+    ["control-hover", "bg-control-hover"],
+    ["toast", "bg-toast"],
+    ["overlay", "bg-overlay"],
   ],
   Text: [
-    ["Default", "bg-slate-900 dark:bg-slate-100"],
-    ["Muted", "bg-slate-600 dark:bg-slate-400"],
-    ["Rating stars", "bg-amber-700 dark:bg-amber-400"],
+    ["fg", "bg-fg"],
+    ["fg-control", "bg-fg-control"],
+    ["fg-muted", "bg-fg-muted"],
+    ["on-solid", "bg-on-solid"],
+    ["on-toast", "bg-on-toast"],
+    ["rating", "bg-rating"],
   ],
   Borders: [
-    ["Card", "bg-slate-200 dark:bg-slate-700"],
-    ["Secondary button and filter", "bg-slate-300 dark:bg-slate-600"],
-    ["Input", "bg-slate-500 dark:bg-slate-400"],
+    ["line-card", "bg-line-card"],
+    ["line", "bg-line"],
+    ["line-control", "bg-line-control"],
   ],
   "Status badges": [
-    ["Want to read", "bg-blue-100 dark:bg-blue-900"],
-    ["Reading", "bg-amber-100 dark:bg-amber-900"],
-    ["Done", "bg-green-100 dark:bg-green-900"],
+    ["status-want-to-read", "bg-status-want-to-read"],
+    ["on-status-want-to-read", "bg-on-status-want-to-read"],
+    ["status-reading", "bg-status-reading"],
+    ["on-status-reading", "bg-on-status-reading"],
+    ["status-done", "bg-status-done"],
+    ["on-status-done", "bg-on-status-done"],
   ],
 };
 
@@ -72,7 +80,7 @@ export const Colors: Story = {
             {swatches.map(([use, classes]) => (
               <li key={use} className="text-sm">
                 <div
-                  className={`mb-1 h-16 rounded-lg border border-slate-300 dark:border-slate-600 ${classes}`}
+                  className={`mb-1 h-16 rounded-lg border border-line ${classes}`}
                 />
                 <p className="font-medium">{use}</p>
                 <code className="text-xs">{classes}</code>
@@ -104,7 +112,7 @@ export const Shape: Story = {
       {SHAPES.map(([use, classes]) => (
         <li key={use} className="text-sm">
           <div
-            className={`mb-2 h-20 border-slate-300 bg-white dark:border-slate-600 dark:bg-slate-900 ${classes}`}
+            className={`mb-2 h-20 border-line bg-card ${classes}`}
           />
           <p className="font-medium">{use}</p>
           <code className="text-xs">{classes}</code>
