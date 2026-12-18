@@ -21,10 +21,12 @@ A reading list built with React 19, TypeScript and Vite. No backend, the data is
 
 <!-- TODO: Replace this section with the rules for the approach you chose. -->
 
-Choose exactly one styling approach per branch and write it down here **before** you build. Example for Tailwind:
+This branch (`variant-tailwind`) uses Tailwind CSS.
 
-- Use Tailwind CSS v4 only. No `tailwind.config.js`, configure with `@theme` in `src/index.css`.
+- Use Tailwind CSS v4 only. No `tailwind.config.js`, configure in `src/index.css`.
 - No inline `style` props, no other CSS libraries.
+- Colors and spacing come from Tailwind's default scale, no arbitrary values like `w-[37px]`.
+- Dark mode uses the `dark:` prefix.
 - Reuse components. Do not repeat long class lists, extract a component.
 
 Rules for every approach:
