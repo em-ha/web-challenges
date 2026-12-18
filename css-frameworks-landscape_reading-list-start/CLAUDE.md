@@ -34,3 +34,7 @@ Rules for every approach:
 - Every interactive element must work with the keyboard and show a visible focus.
 - Colors and spacing come from one place (theme, variables or design scale), do not invent new values.
 - Check the layout at 360px and at 1280px.
+
+## Design system
+
+Follow `docs/design-system.md` when you add or change UI.
