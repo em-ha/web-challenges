@@ -2,13 +2,23 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Semantic tokens. Light and dark values are set on the root below. */
+@theme inline {
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+}
+
 @layer base {
   :root {
     color-scheme: light;
+    --action: var(--color-indigo-600);
+    --action-hover: var(--color-indigo-700);
   }
 
   :root.dark {
     color-scheme: dark;
+    --action: var(--color-indigo-400);
+    --action-hover: var(--color-indigo-300);
   }
 
   body {
@@ -16,6 +26,6 @@
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-indigo-600 dark:outline-indigo-400;
+    @apply outline-2 outline-offset-2 outline-action;
   }
 }

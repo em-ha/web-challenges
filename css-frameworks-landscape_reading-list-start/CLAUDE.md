@@ -26,7 +26,7 @@ This branch (`variant-tailwind`) uses Tailwind CSS.
 - Use Tailwind CSS v4 only. No `tailwind.config.js`, configure in `src/index.css`.
 - No inline `style` props, no other CSS libraries.
 - Colors and spacing come from Tailwind's default scale, no arbitrary values like `w-[37px]`.
-- Dark mode uses the `dark:` prefix.
+- Dark mode uses the `dark:` prefix. Semantic tokens such as `bg-action` switch automatically, so do not add `dark:` overrides to them.
 - Reuse components. Do not repeat long class lists, extract a component.
 
 Rules for every approach:

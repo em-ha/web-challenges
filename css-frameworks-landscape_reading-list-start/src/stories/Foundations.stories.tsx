@@ -5,9 +5,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const COLORS = {
   Action: [
-    ["Primary button", "bg-indigo-600 dark:bg-indigo-500"],
-    ["Selected filter", "bg-indigo-600 dark:bg-indigo-400"],
-    ["Focus outline", "bg-indigo-600 dark:bg-indigo-400"],
+    ["Primary button, filter and focus", "bg-action"],
+    ["Primary button hover", "bg-action-hover"],
   ],
   Danger: [
     ["Delete button", "bg-red-700 dark:bg-red-400"],
@@ -52,7 +51,7 @@ const SHAPES = [
   ["Toast", "rounded-lg border shadow-lg"],
   ["Dialog", "rounded-xl border shadow-xl"],
   ["Badges and filters", "rounded-full border"],
-  ["Focus", "rounded-lg outline-2 outline-offset-2 outline-indigo-600 dark:outline-indigo-400"],
+  ["Focus", "rounded-lg outline-2 outline-offset-2 outline-action"],
 ];
 
 const meta = {
